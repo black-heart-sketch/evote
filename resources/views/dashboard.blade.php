@@ -14,6 +14,66 @@
             'total_polls' => \App\Models\Poll::count(),
             'total_votes' => \App\Models\Vote::count(),
         ]" />
+    @elseif(auth()->user()->hasRole('ElectionOfficer'))
+        <div class="py-6">
+            <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+                <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                    <div class="p-6 text-gray-900">
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-emerald-700">Election Officer Dashboard</h3>
+                            <p class="text-sm text-gray-500">Manage candidates, polls, and view analytics.</p>
+                        </div>
+
+                        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                                <div class="p-6 text-gray-900">
+                                    <div class="text-2xl font-bold text-blue-600">{{ \App\Models\Candidate::where('approval_status', 'pending')->count() }}</div>
+                                    <div class="text-sm text-gray-500">Pending Candidates</div>
+                                    <a href="{{ route('officer.candidates.pending') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">Review</a>
+                                </div>
+                            </div>
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                                <div class="p-6 text-gray-900">
+                                    <div class="text-2xl font-bold text-green-600">{{ \App\Models\Poll::count() }}</div>
+                                    <div class="text-sm text-gray-500">Total Polls</div>
+                                    <a href="{{ route('officer.polls.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">Manage</a>
+                                </div>
+                            </div>
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                                <div class="p-6 text-gray-900">
+                                    <div class="text-2xl font-bold text-purple-600">{{ \App\Models\Candidate::where('approval_status', 'approved')->count() }}</div>
+                                    <div class="text-sm text-gray-500">Approved Candidates</div>
+                                </div>
+                            </div>
+                            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                                <div class="p-6 text-gray-900">
+                                    <div class="text-2xl font-bold text-emerald-600">{{ \App\Models\Vote::count() }}</div>
+                                    <div class="text-sm text-gray-500">Total Votes</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <h4 class="font-semibold mb-3">Quick Actions</h4>
+                            <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                <a href="{{ route('officer.analytics') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100">
+                                    <div class="font-medium text-blue-700">View Analytics</div>
+                                    <div class="text-sm text-blue-600">Detailed statistics and insights</div>
+                                </a>
+                                <a href="{{ route('officer.candidates.pending') }}" class="block p-4 bg-yellow-50 border border-yellow-200 rounded hover:bg-yellow-100">
+                                    <div class="font-medium text-yellow-700">Review Candidates</div>
+                                    <div class="text-sm text-yellow-600">Approve or reject applications</div>
+                                </a>
+                                <a href="{{ route('officer.elections.index') }}" class="block p-4 bg-emerald-50 border border-emerald-200 rounded hover:bg-emerald-100">
+                                    <div class="font-medium text-emerald-700">Manage Elections</div>
+                                    <div class="text-sm text-emerald-600">Create and manage elections</div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
     @else
         <x-user-dashboard :polls="\App\Models\Poll::count()" :votes="auth()->user()->votes()->count()" />
     @endif

@@ -35,15 +35,15 @@
                             <div class="font-medium">Manage Users</div>
                             <div class="text-sm text-gray-500">Create, edit, assign roles, suspend or block accounts</div>
                         </a>
-                        <a href="#" class="block rounded-lg border border-gray-200 p-4 hover:bg-gray-50">
-                            <div class="font-medium">Candidate List</div>
-                            <div class="text-sm text-gray-500">Review and manage registered candidates</div>
+                        <a href="{{ route('admin.candidates.index') }}" class="block rounded-lg border border-gray-200 p-4 hover:bg-gray-50">
+                            <div class="font-medium">Candidate Management</div>
+                            <div class="text-sm text-gray-500">View and manage candidate profiles and statistics</div>
                         </a>
                         <a href="#" class="block rounded-lg border border-gray-200 p-4 hover:bg-gray-50">
                             <div class="font-medium">Polls</div>
                             <div class="text-sm text-gray-500">Create and manage polls, link candidates</div>
                         </a>
-                        <a href="#" class="block rounded-lg border border-gray-200 p-4 hover:bg-gray-50">
+                        <a href="{{ route('admin.reports.index') }}" class="block rounded-lg border border-gray-200 p-4 hover:bg-gray-50">
                             <div class="font-medium">Reports</div>
                             <div class="text-sm text-gray-500">Download CSV/Excel for audits and summaries</div>
                         </a>

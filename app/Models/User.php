@@ -64,4 +64,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Vote::class, 'voter_id');
     }
+
+    public function managedCandidates()
+    {
+        return $this->hasMany(Candidate::class, 'candidate_manager_id');
+    }
 }

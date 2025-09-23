@@ -4,19 +4,19 @@ This file tracks the full implementation of the Laravel-based voting platform, s
 
 ## 0) Project Setup
 - [x] Ensure PHP 8.2+, Composer, Node 18+ are installed
-- [ ] Configure `.env` and `APP_NAME=eVote`
-- [ ] Pick database (SQLite/MySQL/PostgreSQL) and configure in `.env`
+- [x] Configure `.env` and `APP_NAME=eVote`
+- [x] Pick database (SQLite/MySQL/PostgreSQL) and configure in `.env`
 - [x] Run base migrations `php artisan migrate` (ensure DB file/table exists)
-- [-] Install authentication scaffolding (Breeze preferred)
+- [x] Install authentication scaffolding (Breeze preferred)
   - [x] `composer require laravel/breeze --dev`
-  - [-] `php artisan breeze:install blade`
+  - [x] `php artisan breeze:install blade`
   - [x] `npm install && npm run build` (or `npm run dev` for local)
-  - [ ] `php artisan migrate`
+  - [x] `php artisan migrate`
 
 ## 1) Packages
-- [ ] Roles & permissions: `spatie/laravel-permission`
-  - [ ] `composer require spatie/laravel-permission`
-  - [ ] Publish & migrate: `php artisan vendor:publish --provider="Spatie\\Permission\\PermissionServiceProvider"` then `php artisan migrate`
+- [x] Roles & permissions: `spatie/laravel-permission`
+  - [x] `composer require spatie/laravel-permission`
+  - [x] Publish & migrate: `php artisan vendor:publish --provider="Spatie\\Permission\\PermissionServiceProvider"` then `php artisan migrate`
 - [ ] (Optional) Auditing: `owen-it/laravel-auditing` or equivalent
   - [ ] `composer require owen-it/laravel-auditing`
   - [ ] Publish & migrate
@@ -25,62 +25,66 @@ This file tracks the full implementation of the Laravel-based voting platform, s
   - [ ] Publish config (optional)
 
 ## 2) Database Design & Migrations
-- [ ] `users` (extend default): add fields
-  - [ ] `id_card_number` (unique), `status` enum: active/suspended/blocked
-  - [ ] Migration to add columns to `users` table
-- [ ] `candidates`
-  - [ ] `id`, `name`, `position`, `party`, `constituency`, `slogan`, `program` (long text), `campaign_description` (long text), `start_date`, `end_date`, `photo_path`, `created_by`
-- [ ] `polls`
-  - [ ] `id`, `title`, `description`, `start_date`, `end_date`, `created_by`
-- [ ] `poll_candidate` (pivot)
-  - [ ] `poll_id`, `candidate_id` (composite unique)
-- [ ] `votes`
-  - [ ] `id`, `poll_id`, `candidate_id`, `voter_id`, timestamps
-  - [ ] Unique composite index on `(poll_id, voter_id)`
+- [x] `users` (extend default): add fields
+  - [x] `id_card_number` (unique), `status` enum: active/suspended/blocked
+  - [x] Migration to add columns to `users` table
+- [x] `candidates`
+  - [x] `id`, `name`, `position`, `party`, `constituency`, `slogan`, `program` (long text), `campaign_description` (long text), `start_date`, `end_date`, `photo_path`, `created_by`
+- [x] `polls`
+  - [x] `id`, `title`, `description`, `start_date`, `end_date`, `created_by`
+- [x] `poll_candidate` (pivot)
+  - [x] `poll_id`, `candidate_id` (composite unique)
+- [x] `votes`
+  - [x] `id`, `poll_id`, `candidate_id`, `voter_id`, timestamps
+  - [x] Unique composite index on `(poll_id, voter_id)`
 - [ ] (Optional) `audit_logs`
   - [ ] `id`, `user_id`, `action`, `model_type`, `model_id`, `ip`, `user_agent`, `created_at`
-- [ ] Run `php artisan migrate`
+- [x] Run `php artisan migrate`
 
 ## 3) Roles & Authorization Setup
-- [ ] Create roles: Admin, ElectionOfficer, CandidateManager, Voter
-- [ ] Seed roles and a default admin user
-- [ ] Assign default role to new registrations (e.g., `Voter`)
-- [ ] Middlewares
-  - [ ] `AdminMiddleware`
-  - [ ] `ElectionOfficerMiddleware`
-  - [ ] `CandidateManagerMiddleware`
-  - [ ] `VoterMiddleware`
-- [ ] Route protection using role middleware
+- [x] Create roles: Admin, ElectionOfficer, CandidateManager, Voter
+- [x] Seed roles and a default admin user
+- [x] Assign default role to new registrations (e.g., `Voter`)
+- [x] Middlewares
+  - [x] `AdminMiddleware`
+  - [x] `ElectionOfficerMiddleware`
+  - [x] `CandidateManagerMiddleware`
+  - [x] `VoterMiddleware`
+- [x] Route protection using role middleware
 
 ## 4) Phase 1 — Authentication & Roles
-- [ ] Registration & login working via Breeze
-- [ ] Role assignment upon registration (default Voter)
-- [ ] Admin-only panel access guarded by middleware
+- [x] Registration & login working via Breeze
+- [x] Role assignment upon registration (default Voter)
+- [x] Admin-only panel access guarded by middleware
 
 ## 5) Phase 2 — Admin Features
-- [ ] Admin Dashboard: key stats (users, candidates, polls, votes)
-- [ ] User Management
-  - [ ] List/search/filter users
-  - [ ] Create/update/delete users
-  - [ ] Assign roles
-  - [ ] Block/unblock/suspend accounts (affects login & voting)
-- [ ] Candidate Management (quick list view for admins)
-- [ ] Reports
-  - [ ] User reports (filter by role/status; CSV/Excel export)
-  - [ ] Election reports (poll statistics; CSV/Excel export)
-  - [ ] Candidate reports (filter by party/constituency)
+- [x] Admin Dashboard: key stats (users, candidates, polls, votes)
+- [x] User Management
+  - [x] List/search/filter users
+  - [x] Create/update/delete users
+  - [x] Assign roles
+  - [x] Block/unblock/suspend accounts (affects login & voting)
+- [x] Candidate Management (quick list view for admins)
+- [x] Reports
+  - [x] User reports (filter by role/status; CSV/Excel export)
+  - [x] Election reports (poll statistics; CSV/Excel export)
+  - [x] Candidate reports (filter by party/constituency)
 - [ ] Audit Management
   - [ ] Recent activity feed (last N events)
   - [ ] Full audit logs page with filters
 
 ## 6) Phase 3 — Election Officer Features
-- [ ] Analytics page (polls, votes, candidates overview)
-- [ ] Candidate Approval
-  - [ ] List pending candidates
-  - [ ] Approve/reject with reason
-- [ ] Poll Management
-  - [ ] Create/edit/delete polls (title, window, description)
-  - [ ] Link/unlink candidates to polls
+- [x] Analytics page (polls, votes, candidates overview)
+- [x] Candidate Approval
+  - [x] List pending candidates
+  - [x] Approve/reject with reason
+- [x] Election Management
+  - [x] Create elections with status management
+  - [x] Election lifecycle (draft → active → closed)
+  - [x] Link/unlink candidates to elections
+  - [x] Election activation/deactivation
+  - [x] View election results and winners
+  - [x] Multi-vote election support
 
 ## 7) Phase 4 — Candidate Manager Features
 - [ ] Candidate profile management
