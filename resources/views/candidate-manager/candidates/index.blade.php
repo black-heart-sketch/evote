@@ -14,11 +14,8 @@
                     <div class="mb-6 flex justify-between items-center">
                         <div>
                             <h3 class="text-lg font-medium text-emerald-700">Manage Your Candidates</h3>
-                            <p class="text-sm text-gray-500">View, edit, and track your candidate profiles.</p>
+                            <p class="text-sm text-gray-500">View and update the candidates linked to you.</p>
                         </div>
-                        <a href="{{ route('candidate-manager.candidates.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-emerald-700">
-                            Create New Candidate
-                        </a>
                     </div>
 
                     @if($candidates->count() > 0)
@@ -67,13 +64,13 @@
                                             @endif
 
                                             @if($candidate->campaign_description)
-                                                <p class="text-sm text-gray-600 mb-3">{{ Str::limit($candidate->campaign_description, 150) }}</p>
+                                                <p class="text-sm text-gray-600 mb-3">{{ \Illuminate\Support\Str::limit($candidate->campaign_description, 150) }}</p>
                                             @endif
 
                                             <div class="flex items-center gap-3 text-xs text-gray-500">
                                                 <span>Created: {{ $candidate->created_at->format('M d, Y') }}</span>
                                                 @if($candidate->approval_status === 'rejected' && $candidate->approval_note)
-                                                    <span class="text-red-600">• Rejected: {{ Str::limit($candidate->approval_note, 50) }}</span>
+                                                    <span class="text-red-600">• Rejected: {{ \Illuminate\Support\Str::limit($candidate->approval_note, 50) }}</span>
                                                 @endif
                                             </div>
                                         </div>
@@ -85,15 +82,6 @@
                                             <a href="{{ route('candidate-manager.candidates.edit', $candidate) }}" class="inline-flex items-center px-3 py-2 bg-gray-600 text-white text-xs rounded hover:bg-gray-700">
                                                 Edit
                                             </a>
-                                            @if($candidate->approval_status !== 'approved')
-                                                <form method="POST" action="{{ route('candidate-manager.candidates.destroy', $candidate) }}" class="inline-block">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="inline-flex items-center px-3 py-2 bg-red-600 text-white text-xs rounded hover:bg-red-700" onclick="return confirm('Delete this candidate?')">
-                                                        Delete
-                                                    </button>
-                                                </form>
-                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -106,10 +94,8 @@
                         </div>
                     @else
                         <div class="text-center py-12">
-                            <p class="text-gray-500 mb-4">You haven't created any candidates yet.</p>
-                            <a href="{{ route('candidate-manager.candidates.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 border border-transparent rounded-md font-semibold text-sm text-white hover:bg-emerald-700">
-                                Create Your First Candidate
-                            </a>
+                            <p class="text-gray-500 mb-2">You are not linked to any candidates yet.</p>
+                            <p class="text-gray-500">Please contact an Admin or Election Officer to be linked to a candidate.</p>
                         </div>
                     @endif
                 </div>

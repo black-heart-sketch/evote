@@ -32,6 +32,7 @@ class CandidateManagerController extends Controller
         ->with(['candidates' => function ($query) {
             $query->where('candidate_manager_id', Auth::id());
         }])
+        ->withCount(['votes', 'candidates'])
         ->orderBy('created_at', 'desc')
         ->limit(5)
         ->get();
@@ -86,10 +87,17 @@ class CandidateManagerController extends Controller
     {
         // Ensure the candidate belongs to this manager
         if ($candidate->candidate_manager_id !== Auth::id()) {
-            abort(403, 'Access denied.');
+            return redirect()->route('candidate-manager.candidates.index')
+                ->with('error', 'You are not linked to this candidate. Ask an Admin or Election Officer to link you.');
         }
 
-        $candidate->load(['creator', 'approver', 'polls']);
+        $candidate->load([
+            'creator',
+            'approver',
+            'polls' => function ($q) {
+                $q->withCount(['votes', 'candidates']);
+            },
+        ]);
 
         return view('candidate-manager.candidates.show', compact('candidate'));
     }
@@ -98,7 +106,8 @@ class CandidateManagerController extends Controller
     {
         // Ensure the candidate belongs to this manager
         if ($candidate->candidate_manager_id !== Auth::id()) {
-            abort(403, 'Access denied.');
+            return redirect()->route('candidate-manager.candidates.index')
+                ->with('error', 'You are not linked to this candidate. Ask an Admin or Election Officer to link you.');
         }
 
         return view('candidate-manager.candidates.edit', compact('candidate'));
@@ -108,7 +117,8 @@ class CandidateManagerController extends Controller
     {
         // Ensure the candidate belongs to this manager
         if ($candidate->candidate_manager_id !== Auth::id()) {
-            abort(403, 'Access denied.');
+            return redirect()->route('candidate-manager.candidates.index')
+                ->with('error', 'You are not linked to this candidate. Ask an Admin or Election Officer to link you.');
         }
 
         $validated = $request->validate([

@@ -38,19 +38,21 @@
 
                     <!-- Quick Actions -->
                     <div class="grid gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3">
-                        <a href="{{ route('candidate-manager.candidates.create') }}" class="block p-4 bg-emerald-50 border border-emerald-200 rounded hover:bg-emerald-100">
-                            <div class="font-medium text-emerald-700">Create New Candidate</div>
-                            <div class="text-sm text-emerald-600">Add a new candidate profile</div>
-                        </a>
                         <a href="{{ route('candidate-manager.candidates.index') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100">
                             <div class="font-medium text-blue-700">Manage Candidates</div>
-                            <div class="text-sm text-blue-600">View and edit your candidates</div>
+                            <div class="text-sm text-blue-600">View and update linked candidates</div>
                         </a>
                         <a href="{{ route('candidate-manager.polls.index') }}" class="block p-4 bg-purple-50 border border-purple-200 rounded hover:bg-purple-100">
                             <div class="font-medium text-purple-700">View Polls</div>
                             <div class="text-sm text-purple-600">See polls featuring your candidates</div>
                         </a>
                     </div>
+
+                    @if($managedCandidates->count() === 0)
+                        <div class="mb-8 p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded">
+                            You are not linked to any candidate yet. Please contact an Admin or Election Officer to be linked to a candidate before you can manage profiles.
+                        </div>
+                    @endif
 
                     <!-- Managed Candidates -->
                     <div class="mb-8">

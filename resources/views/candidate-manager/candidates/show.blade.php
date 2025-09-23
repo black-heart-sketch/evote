@@ -159,15 +159,6 @@
                                     <a href="{{ route('candidate-manager.candidates.edit', $candidate) }}" class="block w-full text-center px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
                                         Edit Profile
                                     </a>
-                                    @if($candidate->approval_status !== 'approved')
-                                        <form method="POST" action="{{ route('candidate-manager.candidates.destroy', $candidate) }}" class="inline-block w-full">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="w-full px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700" onclick="return confirm('Delete this candidate?')">
-                                                Delete Candidate
-                                            </button>
-                                        </form>
-                                    @endif
                                 </div>
                             </div>
                         </div>

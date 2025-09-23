@@ -87,12 +87,12 @@ This file tracks the full implementation of the Laravel-based voting platform, s
   - [x] Multi-vote election support
 
 ## 7) Phase 4 — Candidate Manager Features
-- [ ] Candidate profile management
-  - [ ] Update party, slogan, constituency
-  - [ ] Manage program & campaign description
-  - [ ] Upload profile photo
-  - [ ] Set campaign period (start/end)
-  - [ ] View associated polls
+- [x] Candidate profile management
+  - [x] Update party, slogan, constituency
+  - [x] Manage program & campaign description
+  - [x] Upload profile photo
+  - [x] Set campaign period (start/end)
+  - [x] View associated polls
 
 ## 8) Phase 5 — Voter Features
 - [ ] Candidate browsing (search/filter by party/position/constituency)

@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ElectionOfficerController;
+use App\Http\Controllers\CandidateManagerController;
 use Illuminate\Support\Facades\Route;
 
 // Public landing pages (no controllers needed)
@@ -63,12 +64,9 @@ Route::middleware(['auth', 'candidate_manager'])->prefix('candidate-manager')->n
 
     // Candidate Management
     Route::get('/candidates', [CandidateManagerController::class, 'candidatesIndex'])->name('candidates.index');
-    Route::get('/candidates/create', [CandidateManagerController::class, 'candidatesCreate'])->name('candidates.create');
-    Route::post('/candidates', [CandidateManagerController::class, 'candidatesStore'])->name('candidates.store');
     Route::get('/candidates/{candidate}', [CandidateManagerController::class, 'candidatesShow'])->name('candidates.show');
     Route::get('/candidates/{candidate}/edit', [CandidateManagerController::class, 'candidatesEdit'])->name('candidates.edit');
     Route::patch('/candidates/{candidate}', [CandidateManagerController::class, 'candidatesUpdate'])->name('candidates.update');
-    Route::delete('/candidates/{candidate}', [CandidateManagerController::class, 'candidatesDestroy'])->name('candidates.destroy');
 
     // Poll Management (view associated polls)
     Route::get('/polls', [CandidateManagerController::class, 'pollsIndex'])->name('polls.index');
