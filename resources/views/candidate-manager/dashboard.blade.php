@@ -2,7 +2,7 @@
 
 @section('header')
     <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        {{ __('Candidate Manager Dashboard') }}
+        Tableau de bord du gestionnaire de candidats
     </h2>
 @endsection
 
@@ -12,51 +12,51 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <div class="mb-6">
-                        <h3 class="text-lg font-medium text-emerald-700">Welcome, {{ Auth::user()->name }}!</h3>
-                        <p class="text-sm text-gray-500">Manage your candidates and track their performance.</p>
+                        <h3 class="text-lg font-medium text-emerald-700">Bienvenue, {{ Auth::user()->name }} !</h3>
+                        <p class="text-sm text-gray-500">Gérez vos candidats et suivez leurs performances.</p>
                     </div>
 
                     <!-- Quick Stats -->
                     <div class="grid gap-4 mb-6 sm:grid-cols-2 lg:grid-cols-4">
                         <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
                             <div class="text-2xl font-bold text-blue-600">{{ $stats['total_managed'] }}</div>
-                            <div class="text-sm text-blue-700">Total Candidates</div>
+                            <div class="text-sm text-blue-700">Candidats au total</div>
                         </div>
                         <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                             <div class="text-2xl font-bold text-yellow-600">{{ $stats['pending_approval'] }}</div>
-                            <div class="text-sm text-yellow-700">Pending Approval</div>
+                            <div class="text-sm text-yellow-700">En attente d’approbation</div>
                         </div>
                         <div class="bg-green-50 border border-green-200 rounded-lg p-4">
                             <div class="text-2xl font-bold text-green-600">{{ $stats['approved'] }}</div>
-                            <div class="text-sm text-green-700">Approved</div>
+                            <div class="text-sm text-green-700">Approuvés</div>
                         </div>
                         <div class="bg-purple-50 border border-purple-200 rounded-lg p-4">
                             <div class="text-2xl font-bold text-purple-600">{{ $stats['active_polls'] }}</div>
-                            <div class="text-sm text-purple-700">Active Polls</div>
+                            <div class="text-sm text-purple-700">Scrutins actifs</div>
                         </div>
                     </div>
 
-                    <!-- Quick Actions -->
+                    <!-- Actions rapides -->
                     <div class="grid gap-4 mb-8 sm:grid-cols-2 lg:grid-cols-3">
                         <a href="{{ route('candidate-manager.candidates.index') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100">
-                            <div class="font-medium text-blue-700">Manage Candidates</div>
-                            <div class="text-sm text-blue-600">View and update linked candidates</div>
+                            <div class="font-medium text-blue-700">Gérer les candidats</div>
+                            <div class="text-sm text-blue-600">Voir et mettre à jour les candidats liés</div>
                         </a>
                         <a href="{{ route('candidate-manager.polls.index') }}" class="block p-4 bg-purple-50 border border-purple-200 rounded hover:bg-purple-100">
-                            <div class="font-medium text-purple-700">View Polls</div>
-                            <div class="text-sm text-purple-600">See polls featuring your candidates</div>
+                            <div class="font-medium text-purple-700">Voir les scrutins</div>
+                            <div class="text-sm text-purple-600">Voir les scrutins incluant vos candidats</div>
                         </a>
                     </div>
 
                     @if($managedCandidates->count() === 0)
                         <div class="mb-8 p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded">
-                            You are not linked to any candidate yet. Please contact an Admin or Election Officer to be linked to a candidate before you can manage profiles.
+                            Vous n’êtes lié à aucun candidat pour le moment. Veuillez contacter un administrateur ou un agent électoral pour être lié à un candidat avant de pouvoir gérer les profils.
                         </div>
                     @endif
 
                     <!-- Managed Candidates -->
                     <div class="mb-8">
-                        <h4 class="font-semibold mb-4">Your Candidates</h4>
+                        <h4 class="font-semibold mb-4">Vos candidats</h4>
                         @if($managedCandidates->count() > 0)
                             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                                 @foreach($managedCandidates as $candidate)
@@ -82,17 +82,17 @@
                                                         {{ ucfirst($candidate->approval_status) }}
                                                     </span>
                                                     @if($candidate->polls->count() > 0)
-                                                        <span class="ml-2 text-xs text-gray-500">{{ $candidate->polls->count() }} polls</span>
+                                                        <span class="ml-2 text-xs text-gray-500">{{ $candidate->polls->count() }} scrutins</span>
                                                     @endif
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="mt-3 flex space-x-2">
                                             <a href="{{ route('candidate-manager.candidates.show', $candidate) }}" class="text-xs bg-blue-100 text-blue-700 px-2 py-1 rounded hover:bg-blue-200">
-                                                View
+                                                Voir
                                             </a>
                                             <a href="{{ route('candidate-manager.candidates.edit', $candidate) }}" class="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded hover:bg-gray-200">
-                                                Edit
+                                                Modifier
                                             </a>
                                         </div>
                                     </div>
@@ -100,10 +100,7 @@
                             </div>
                         @else
                             <div class="text-center py-8">
-                                <p class="text-gray-500 mb-4">You haven't created any candidates yet.</p>
-                                <a href="{{ route('candidate-manager.candidates.create') }}" class="inline-flex items-center px-4 py-2 bg-emerald-600 border border-transparent rounded-md font-semibold text-sm text-white hover:bg-emerald-700">
-                                    Create Your First Candidate
-                                </a>
+                                <p class="text-gray-500">Aucun candidat pour le moment.</p>
                             </div>
                         @endif
                     </div>
@@ -111,7 +108,7 @@
                     <!-- Recent Polls -->
                     @if($recent_polls->count() > 0)
                         <div>
-                            <h4 class="font-semibold mb-4">Recent Polls with Your Candidates</h4>
+                            <h4 class="font-semibold mb-4">Scrutins récents avec vos candidats</h4>
                             <div class="space-y-3">
                                 @foreach($recent_polls as $poll)
                                     <div class="border border-gray-200 rounded-lg p-4">
@@ -122,7 +119,7 @@
                                                 <p class="text-xs text-gray-400">{{ $poll->start_date->format('M d, Y') }} - {{ $poll->end_date->format('M d, Y') }}</p>
                                             </div>
                                             <div class="text-right">
-                                                <span class="text-sm font-medium text-gray-900">{{ $poll->candidates_count }} candidates</span>
+                                                <span class="text-sm font-medium text-gray-900">{{ $poll->candidates_count }} candidats</span>
                                                 <p class="text-xs text-gray-500">{{ $poll->votes_count }} votes</p>
                                             </div>
                                         </div>

@@ -2,7 +2,7 @@
 
 @section('header')
     <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        {{ __('Vote in Poll') }}
+        Voter au scrutin
     </h2>
 @endsection
 
@@ -29,24 +29,24 @@
                     </div>
 
                     <div class="mb-4">
-                        <span class="px-2 py-1 text-xs rounded bg-gray-100 text-gray-700">Candidates: {{ $poll->candidates->count() }}</span>
-                        <span class="ml-2 px-2 py-1 text-xs rounded bg-blue-100 text-blue-700">Max votes per voter: {{ $poll->max_votes_per_voter ?? 1 }}</span>
+                        <span class="px-2 py-1 text-xs rounded bg-gray-100 text-gray-700">Candidats : {{ $poll->candidates->count() }}</span>
+                        <span class="ml-2 px-2 py-1 text-xs rounded bg-blue-100 text-blue-700">Votes max par votant : {{ $poll->max_votes_per_voter ?? 1 }}</span>
                     </div>
 
                     @if(!$poll->isOngoing())
-                        <div class="p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded">This poll is not open for voting.</div>
+                        <div class="p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded">Ce scrutin n’est pas ouvert au vote.</div>
                     @else
                         @if($hasVoted && ($poll->max_votes_per_voter ?? 1) <= 1)
-                            <div class="p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded">You have already voted in this poll.</div>
+                            <div class="p-4 bg-blue-50 border border-blue-200 text-blue-800 rounded">Vous avez déjà voté à ce scrutin.</div>
                         @endif
 
                         @if($canVote)
                             <form method="POST" action="{{ route('voter.polls.vote', $poll) }}" class="space-y-4 mt-4">
                                 @csrf
                                 <div>
-                                    <x-input-label for="candidate_id" :value="__('Select Candidate')" />
+                                    <x-input-label for="candidate_id" value="Sélectionner un candidat" />
                                     <select id="candidate_id" name="candidate_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm" required>
-                                        <option value="">-- choose a candidate --</option>
+                                        <option value="">-- choisir un candidat --</option>
                                         @foreach($poll->candidates as $candidate)
                                             <option value="{{ $candidate->id }}">{{ $candidate->name }} ({{ $candidate->party }})</option>
                                         @endforeach
@@ -54,13 +54,13 @@
                                     <x-input-error :messages="$errors->get('candidate_id')" class="mt-2" />
                                 </div>
 
-                                <x-primary-button>Cast Vote</x-primary-button>
+                                <x-primary-button>Voter</x-primary-button>
                             </form>
                         @endif
                     @endif
 
                     <div class="mt-6">
-                        <a href="{{ route('voter.polls.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-300 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 hover:bg-gray-400">Back to Active Polls</a>
+                        <a href="{{ route('voter.polls.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-300 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 hover:bg-gray-400">Retour aux scrutins actifs</a>
                     </div>
                 </div>
             </div>

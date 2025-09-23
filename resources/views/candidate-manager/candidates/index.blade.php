@@ -2,7 +2,7 @@
 
 @section('header')
     <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        {{ __('My Candidates') }}
+        {{ __('Mes Candidats') }}
     </h2>
 @endsection
 
@@ -13,8 +13,8 @@
                 <div class="p-6 text-gray-900">
                     <div class="mb-6 flex justify-between items-center">
                         <div>
-                            <h3 class="text-lg font-medium text-emerald-700">Manage Your Candidates</h3>
-                            <p class="text-sm text-gray-500">View and update the candidates linked to you.</p>
+                            <h3 class="text-lg font-medium text-emerald-700">Gérer vos candidats</h3>
+                            <p class="text-sm text-gray-500">Consultez et mettez à jour les candidats qui vous sont liés.</p>
                         </div>
                     </div>
 
@@ -46,21 +46,21 @@
 
                                             <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4 text-sm text-gray-600 mb-3">
                                                 <div>
-                                                    <strong>Position:</strong> {{ $candidate->position }}
+                                                    <strong>Poste :</strong> {{ $candidate->position }}
                                                 </div>
                                                 <div>
-                                                    <strong>Party:</strong> {{ $candidate->party }}
+                                                    <strong>Parti :</strong> {{ $candidate->party }}
                                                 </div>
                                                 <div>
-                                                    <strong>Constituency:</strong> {{ $candidate->constituency }}
+                                                    <strong>Circonscription :</strong> {{ $candidate->constituency }}
                                                 </div>
                                                 <div>
-                                                    <strong>Polls:</strong> {{ $candidate->polls->count() }}
+                                                    <strong>Sondages :</strong> {{ $candidate->polls->count() }}
                                                 </div>
                                             </div>
 
                                             @if($candidate->slogan)
-                                                <p class="text-sm text-gray-500 mb-2"><strong>Slogan:</strong> "{{ $candidate->slogan }}"</p>
+                                                <p class="text-sm text-gray-500 mb-2"><strong>Slogan :</strong> "{{ $candidate->slogan }}"</p>
                                             @endif
 
                                             @if($candidate->campaign_description)
@@ -68,19 +68,19 @@
                                             @endif
 
                                             <div class="flex items-center gap-3 text-xs text-gray-500">
-                                                <span>Created: {{ $candidate->created_at->format('M d, Y') }}</span>
+                                                <span>Créé le : {{ $candidate->created_at->format('d M, Y') }}</span>
                                                 @if($candidate->approval_status === 'rejected' && $candidate->approval_note)
-                                                    <span class="text-red-600">• Rejected: {{ \Illuminate\Support\Str::limit($candidate->approval_note, 50) }}</span>
+                                                    <span class="text-red-600">• Rejeté : {{ \Illuminate\Support\Str::limit($candidate->approval_note, 50) }}</span>
                                                 @endif
                                             </div>
                                         </div>
 
                                         <div class="flex flex-col gap-2">
                                             <a href="{{ route('candidate-manager.candidates.show', $candidate) }}" class="inline-flex items-center px-3 py-2 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">
-                                                View Details
+                                                Voir les détails
                                             </a>
                                             <a href="{{ route('candidate-manager.candidates.edit', $candidate) }}" class="inline-flex items-center px-3 py-2 bg-gray-600 text-white text-xs rounded hover:bg-gray-700">
-                                                Edit
+                                                Modifier
                                             </a>
                                         </div>
                                     </div>
@@ -94,8 +94,8 @@
                         </div>
                     @else
                         <div class="text-center py-12">
-                            <p class="text-gray-500 mb-2">You are not linked to any candidates yet.</p>
-                            <p class="text-gray-500">Please contact an Admin or Election Officer to be linked to a candidate.</p>
+                            <p class="text-gray-500 mb-2">Vous n'êtes lié à aucun candidat pour le moment.</p>
+                            <p class="text-gray-500">Veuillez contacter un administrateur ou un officier électoral pour être lié à un candidat.</p>
                         </div>
                     @endif
                 </div>

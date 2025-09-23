@@ -2,7 +2,7 @@
 
 @section('header')
     <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        {{ __('User Reports') }}
+        {{ __('Rapports des utilisateurs') }}
     </h2>
 @endsection
 
@@ -12,39 +12,39 @@
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900">
                     <div class="mb-6">
-                        <h3 class="text-lg font-medium text-emerald-700">User Report</h3>
-                        <p class="text-sm text-gray-500">Filter and export user data.</p>
+                        <h3 class="text-lg font-medium text-emerald-700">Rapport des utilisateurs</h3>
+                        <p class="text-sm text-gray-500">Filtrer et exporter les données des utilisateurs.</p>
                     </div>
 
-                    <!-- Filters -->
+                    <!-- Filtres -->
                     <form method="GET" action="{{ route('admin.reports.users') }}" class="mb-6">
                         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             <div>
-                                <x-input-label for="q" :value="__('Search')" />
-                                <x-text-input id="q" name="q" type="text" class="mt-1 block w-full" :value="request('q')" placeholder="Search by name or email" />
+                                <x-input-label for="q" :value="__('Recherche')" />
+                                <x-text-input id="q" name="q" type="text" class="mt-1 block w-full" :value="request('q')" placeholder="Rechercher par nom ou e-mail" />
                             </div>
                             <div>
-                                <x-input-label for="role" :value="__('Role')" />
+                                <x-input-label for="role" :value="__('Rôle')" />
                                 <select id="role" name="role" class="mt-1 block w-full border-gray-300 rounded-md">
-                                    <option value="">All Roles</option>
+                                    <option value="">Tous les rôles</option>
                                     @foreach($roles as $role)
                                         <option value="{{ $role->name }}" {{ request('role') === $role->name ? 'selected' : '' }}>{{ $role->name }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div>
-                                <x-input-label for="status" :value="__('Status')" />
+                                <x-input-label for="status" :value="__('Statut')" />
                                 <select id="status" name="status" class="mt-1 block w-full border-gray-300 rounded-md">
-                                    <option value="">All Statuses</option>
+                                    <option value="">Tous les statuts</option>
                                     @foreach($statuses as $status)
                                         <option value="{{ $status }}" {{ request('status') === $status ? 'selected' : '' }}>{{ ucfirst($status) }}</option>
                                     @endforeach
                                 </select>
                             </div>
                             <div class="flex items-end space-x-2">
-                                <x-primary-button type="submit">Filter</x-primary-button>
+                                <x-primary-button type="submit">Filtrer</x-primary-button>
                                 <a href="{{ route('admin.reports.users', ['export' => 'csv']) }}" class="inline-flex items-center px-4 py-2 bg-green-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-green-700 focus:outline-none focus:border-green-800 focus:ring-2 focus:ring-green-200 active:bg-green-600 transition ease-in-out duration-150">
-                                    Export CSV
+                                    Exporter CSV
                                 </a>
                             </div>
                         </div>
@@ -56,11 +56,11 @@
                             <table class="min-w-full divide-y divide-gray-200">
                                 <thead class="bg-gray-50">
                                     <tr>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Roles</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Created</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nom</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">E-mail</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rôles</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Créé le</th>
                                     </tr>
                                 </thead>
                                 <tbody class="bg-white divide-y divide-gray-200">
@@ -74,7 +74,7 @@
                                                     {{ ucfirst($user->status) }}
                                                 </span>
                                             </td>
-                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $user->created_at->format('M d, Y') }}</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $user->created_at->format('d M Y') }}</td>
                                         </tr>
                                     @endforeach
                                 </tbody>
@@ -82,18 +82,18 @@
                         </div>
 
                         <div class="mt-4 text-sm text-gray-500">
-                            Showing {{ $users->count() }} users
+                            Affichage de {{ $users->count() }} utilisateurs
                         </div>
                     @else
                         <div class="text-center py-12">
-                            <p class="text-gray-500">No users found matching your criteria.</p>
+                            <p class="text-gray-500">Aucun utilisateur trouvé correspondant à vos critères.</p>
                         </div>
                     @endif
 
-                    <!-- Back Button -->
+                    <!-- Bouton retour -->
                     <div class="mt-8">
-                        <a href="{{ route('admin.reports.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-300 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-400 focus:outline-none focus:border-gray-400 focus:ring-2 focus:ring-gray-200 active:bg-gray-400 transition ease-in-out duration-150">
-                            Back to Reports
+                        <a href="{{ route('admin.reports.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-300 border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-400 focus:outline-none focus;border-gray-400 focus:ring-2 focus:ring-gray-200 active:bg-gray-400 transition ease-in-out duration-150">
+                            Retour aux rapports
                         </a>
                     </div>
                 </div>

@@ -20,53 +20,53 @@
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
                         <div class="mb-6">
-                            <h3 class="text-lg font-medium text-emerald-700">Election Officer Dashboard</h3>
-                            <p class="text-sm text-gray-500">Manage candidates, polls, and view analytics.</p>
+                            <h3 class="text-lg font-medium text-emerald-700">Tableau de bord de l’agent électoral</h3>
+                            <p class="text-sm text-gray-500">Gérez les candidats, les scrutins et consultez les analyses.</p>
                         </div>
 
                         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-blue-600">{{ \App\Models\Candidate::where('approval_status', 'pending')->count() }}</div>
-                                    <div class="text-sm text-gray-500">Pending Candidates</div>
-                                    <a href="{{ route('officer.candidates.pending') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">Review</a>
+                                    <div class="text-sm text-gray-500">Candidats en attente</div>
+                                    <a href="{{ route('officer.candidates.pending') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">Examiner</a>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-green-600">{{ \App\Models\Poll::count() }}</div>
-                                    <div class="text-sm text-gray-500">Total Polls</div>
-                                    <a href="{{ route('officer.polls.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">Manage</a>
+                                    <div class="text-sm text-gray-500">Scrutins au total</div>
+                                    <a href="{{ route('officer.polls.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-green-600 text-white text-xs rounded hover:bg-green-700">Gérer</a>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-purple-600">{{ \App\Models\Candidate::where('approval_status', 'approved')->count() }}</div>
-                                    <div class="text-sm text-gray-500">Approved Candidates</div>
+                                    <div class="text-sm text-gray-500">Candidats approuvés</div>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-emerald-600">{{ \App\Models\Vote::count() }}</div>
-                                    <div class="text-sm text-gray-500">Total Votes</div>
+                                    <div class="text-sm text-gray-500">Votes au total</div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-8">
-                            <h4 class="font-semibold mb-3">Quick Actions</h4>
+                            <h4 class="font-semibold mb-3">Actions rapides</h4>
                             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                 <a href="{{ route('officer.analytics') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100">
-                                    <div class="font-medium text-blue-700">View Analytics</div>
-                                    <div class="text-sm text-blue-600">Detailed statistics and insights</div>
+                                    <div class="font-medium text-blue-700">Voir les analyses</div>
+                                    <div class="text-sm text-blue-600">Statistiques détaillées et informations</div>
                                 </a>
                                 <a href="{{ route('officer.candidates.pending') }}" class="block p-4 bg-yellow-50 border border-yellow-200 rounded hover:bg-yellow-100">
-                                    <div class="font-medium text-yellow-700">Review Candidates</div>
-                                    <div class="text-sm text-yellow-600">Approve or reject applications</div>
+                                    <div class="font-medium text-yellow-700">Examiner les candidats</div>
+                                    <div class="text-sm text-yellow-600">Approuver ou rejeter les candidatures</div>
                                 </a>
                                 <a href="{{ route('officer.elections.index') }}" class="block p-4 bg-emerald-50 border border-emerald-200 rounded hover:bg-emerald-100">
-                                    <div class="font-medium text-emerald-700">Manage Elections</div>
-                                    <div class="text-sm text-emerald-600">Create and manage elections</div>
+                                    <div class="font-medium text-emerald-700">Gérer les élections</div>
+                                    <div class="text-sm text-emerald-600">Créer et gérer des élections</div>
                                 </a>
                             </div>
                         </div>
@@ -80,28 +80,28 @@
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
                         <div class="mb-6">
-                            <h3 class="text-lg font-medium text-emerald-700">Candidate Manager Dashboard</h3>
-                            <p class="text-sm text-gray-500">Create and manage your candidates, and track their polls.</p>
+                            <h3 class="text-lg font-medium text-emerald-700">Tableau de bord du gestionnaire de candidats</h3>
+                            <p class="text-sm text-gray-500">Gérez vos candidats et suivez leurs scrutins.</p>
                         </div>
 
                         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-blue-600">{{ \App\Models\Candidate::where('candidate_manager_id', auth()->id())->count() }}</div>
-                                    <div class="text-sm text-gray-500">My Candidates</div>
-                                    <a href="{{ route('candidate-manager.candidates.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">View</a>
+                                    <div class="text-sm text-gray-500">Mes candidats</div>
+                                    <a href="{{ route('candidate-manager.candidates.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">Voir</a>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-yellow-600">{{ \App\Models\Candidate::where('candidate_manager_id', auth()->id())->where('approval_status', 'pending')->count() }}</div>
-                                    <div class="text-sm text-gray-500">Pending Approval</div>
+                                    <div class="text-sm text-gray-500">En attente d’approbation</div>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-green-600">{{ \App\Models\Candidate::where('candidate_manager_id', auth()->id())->where('approval_status', 'approved')->count() }}</div>
-                                    <div class="text-sm text-gray-500">Approved</div>
+                                    <div class="text-sm text-gray-500">Approuvés</div>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
@@ -109,21 +109,21 @@
                                     <div class="text-2xl font-bold text-purple-600">
                                         {{ \App\Models\Poll::whereHas('candidates', function($q){ $q->where('candidate_manager_id', auth()->id()); })->count() }}
                                     </div>
-                                    <div class="text-sm text-gray-500">Polls with My Candidates</div>
+                                    <div class="text-sm text-gray-500">Scrutins avec mes candidats</div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-8">
-                            <h4 class="font-semibold mb-3">Quick Actions</h4>
+                            <h4 class="font-semibold mb-3">Actions rapides</h4>
                             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                 <a href="{{ route('candidate-manager.candidates.index') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100">
-                                    <div class="font-medium text-blue-700">Manage Candidates</div>
-                                    <div class="text-sm text-blue-600">View and update linked candidates</div>
+                                    <div class="font-medium text-blue-700">Gérer les candidats</div>
+                                    <div class="text-sm text-blue-600">Voir et mettre à jour les candidats liés</div>
                                 </a>
                                 <a href="{{ route('candidate-manager.polls.index') }}" class="block p-4 bg-purple-50 border border-purple-200 rounded hover:bg-purple-100">
-                                    <div class="font-medium text-purple-700">View Polls</div>
-                                    <div class="text-sm text-purple-600">See polls featuring your candidates</div>
+                                    <div class="font-medium text-purple-700">Voir les scrutins</div>
+                                    <div class="text-sm text-purple-600">Voir les scrutins incluant vos candidats</div>
                                 </a>
                             </div>
                         </div>
@@ -131,7 +131,7 @@
                         @php($__managedCount = \App\Models\Candidate::where('candidate_manager_id', auth()->id())->count())
                         @if($__managedCount === 0)
                             <div class="mt-4 p-4 bg-yellow-50 border border-yellow-200 text-yellow-800 rounded">
-                                You are not linked to any candidate yet. Please contact an Admin or Election Officer to be linked to a candidate before you can manage profiles.
+                                Vous n’êtes lié à aucun candidat pour le moment. Veuillez contacter un administrateur ou un agent électoral pour être lié à un candidat avant de pouvoir gérer les profils.
                             </div>
                         @endif
                     </div>
@@ -144,43 +144,43 @@
                 <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                     <div class="p-6 text-gray-900">
                         <div class="mb-6">
-                            <h3 class="text-lg font-medium text-emerald-700">Voter Dashboard</h3>
-                            <p class="text-sm text-gray-500">Browse candidates and participate in active polls.</p>
+                            <h3 class="text-lg font-medium text-emerald-700">Tableau de bord du votant</h3>
+                            <p class="text-sm text-gray-500">Parcourez les candidats et participez aux scrutins actifs.</p>
                         </div>
 
                         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-blue-600">{{ \App\Models\Candidate::where('approval_status', 'approved')->count() }}</div>
-                                    <div class="text-sm text-gray-500">Approved Candidates</div>
-                                    <a href="{{ route('voter.candidates.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">Browse</a>
+                                    <div class="text-sm text-gray-500">Candidats approuvés</div>
+                                    <a href="{{ route('voter.candidates.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-blue-600 text-white text-xs rounded hover:bg-blue-700">Parcourir</a>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-emerald-600">{{ \App\Models\Poll::where('status', \App\Models\Poll::STATUS_ACTIVE)->where('is_active', true)->whereDate('start_date', '<=', now()->toDateString())->whereDate('end_date', '>=', now()->toDateString())->count() }}</div>
-                                    <div class="text-sm text-gray-500">Active Polls</div>
-                                    <a href="{{ route('voter.polls.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-emerald-600 text-white text-xs rounded hover:bg-emerald-700">Vote</a>
+                                    <div class="text-sm text-gray-500">Scrutins actifs</div>
+                                    <a href="{{ route('voter.polls.index') }}" class="mt-2 inline-flex items-center px-3 py-1 bg-emerald-600 text-white text-xs rounded hover:bg-emerald-700">Voter</a>
                                 </div>
                             </div>
                             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                                 <div class="p-6 text-gray-900">
                                     <div class="text-2xl font-bold text-purple-600">{{ auth()->user()->votes()->count() }}</div>
-                                    <div class="text-sm text-gray-500">Your Votes</div>
+                                    <div class="text-sm text-gray-500">Vos votes</div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="mt-8">
-                            <h4 class="font-semibold mb-3">Quick Actions</h4>
+                            <h4 class="font-semibold mb-3">Actions rapides</h4>
                             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                                 <a href="{{ route('voter.candidates.index') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded hover:bg-blue-100">
-                                    <div class="font-medium text-blue-700">Browse Candidates</div>
-                                    <div class="text-sm text-blue-600">Search and filter approved candidates</div>
+                                    <div class="font-medium text-blue-700">Parcourir les candidats</div>
+                                    <div class="text-sm text-blue-600">Rechercher et filtrer les candidats approuvés</div>
                                 </a>
                                 <a href="{{ route('voter.polls.index') }}" class="block p-4 bg-emerald-50 border border-emerald-200 rounded hover:bg-emerald-100">
-                                    <div class="font-medium text-emerald-700">Active Polls</div>
-                                    <div class="text-sm text-emerald-600">Find polls open for voting</div>
+                                    <div class="font-medium text-emerald-700">Scrutins actifs</div>
+                                    <div class="text-sm text-emerald-600">Trouver les scrutins ouverts au vote</div>
                                 </a>
                             </div>
                         </div>

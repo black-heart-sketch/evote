@@ -22,7 +22,7 @@
                         <span class="inline-grid h-10 w-10 place-content-center rounded bg-emerald-600 text-white font-bold">e</span>
                         <span class="text-lg font-semibold">{{ config('app.name', 'eVote') }}</span>
                     </a>
-                    <a href="{{ route('landing') }}" class="text-sm text-emerald-700 hover:text-emerald-800">Back to site</a>
+                    <a href="{{ route('landing') }}" class="text-sm text-emerald-700 hover:text-emerald-800">Retour au site</a>
                 </div>
 
                 <div class="mt-8 flex items-center justify-center min-h-[calc(100vh-200px)]">
@@ -30,8 +30,8 @@
                         <div class="hidden lg:block">
                             <div class="rounded-2xl border border-emerald-200/60 bg-white p-6 shadow-sm">
                                 <div class="rounded-lg bg-gradient-to-br from-emerald-100 via-emerald-50 to-white p-8">
-                                    <h1 class="text-2xl font-semibold text-emerald-700">Secure elections, made simple</h1>
-                                    <p class="mt-2 text-sm text-gray-600">Vote once per poll, transparent audits, role-based access for Admins, Officers, Managers and Voters.</p>
+                                    <h1 class="text-2xl font-semibold text-emerald-700">Élections sécurisées, simplifiées</h1>
+                                    <p class="mt-2 text-sm text-gray-600">Votez une seule fois par sondage, audits transparents, accès basé sur les rôles pour les Admins, Officiers, Managers et Électeurs.</p>
                                     <div class="mt-6 grid place-content-center">
                                         <svg width="180" height="180" viewBox="0 0 200 200" class="text-emerald-600">
                                             <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
@@ -49,7 +49,7 @@
                             <div class="w-full sm:max-w-md mx-auto px-6 py-6 bg-white shadow-md overflow-hidden rounded-2xl border border-gray-100">
                                 {{ $slot }}
                             </div>
-                            <p class="mt-4 text-center text-xs text-gray-500">By continuing you agree to our terms and confirm you are eligible to vote.</p>
+                            <p class="mt-4 text-center text-xs text-gray-500">En continuant, vous acceptez nos conditions et confirmez que vous êtes éligible à voter.</p>
                         </div>
                     </div>
                 </div>

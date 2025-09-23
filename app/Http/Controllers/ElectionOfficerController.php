@@ -74,7 +74,7 @@ class ElectionOfficerController extends Controller
         ]);
 
         return redirect()->route('officer.candidates.pending')
-            ->with('status', 'Candidate "' . $candidate->name . '" approved successfully.');
+            ->with('status', 'Candidat « ' . $candidate->name . ' » approuvé avec succès.');
     }
 
     public function rejectCandidate(Request $request, Candidate $candidate)
@@ -91,7 +91,7 @@ class ElectionOfficerController extends Controller
         ]);
 
         return redirect()->route('officer.candidates.pending')
-            ->with('status', 'Candidate "' . $candidate->name . '" rejected.');
+            ->with('status', 'Candidat « ' . $candidate->name . ' » refusé.');
     }
     public function pollsIndex()
     {
@@ -134,7 +134,7 @@ class ElectionOfficerController extends Controller
         $poll->candidates()->attach($validated['candidates']);
 
         return redirect()->route('officer.polls.show', $poll)
-            ->with('status', 'Poll created successfully.');
+            ->with('status', 'Scrutin créé avec succès.');
     }
 
     public function pollsShow(Poll $poll)
@@ -179,7 +179,7 @@ class ElectionOfficerController extends Controller
         $poll->candidates()->sync($validated['candidates']);
 
         return redirect()->route('officer.polls.show', $poll)
-            ->with('status', 'Poll updated successfully.');
+            ->with('status', 'Scrutin mis à jour avec succès.');
     }
 
     public function pollsDestroy(Poll $poll)
@@ -188,7 +188,7 @@ class ElectionOfficerController extends Controller
         $poll->delete();
 
         return redirect()->route('officer.polls.index')
-            ->with('status', 'Poll deleted successfully.');
+            ->with('status', 'Scrutin supprimé avec succès.');
     }
 
     public function pollsAddCandidate(Request $request, Poll $poll)
@@ -199,7 +199,7 @@ class ElectionOfficerController extends Controller
 
         $poll->candidates()->attach($request->candidate_id);
 
-        return back()->with('status', 'Candidate added to poll successfully.');
+        return back()->with('status', 'Candidat ajouté au scrutin avec succès.');
     }
 
     public function pollsRemoveCandidate(Request $request, Poll $poll)
@@ -210,7 +210,7 @@ class ElectionOfficerController extends Controller
 
         $poll->candidates()->detach($request->candidate_id);
 
-        return back()->with('status', 'Candidate removed from poll successfully.');
+        return back()->with('status', 'Candidat retiré du scrutin avec succès.');
     }
 
     public function electionsIndex()
@@ -260,7 +260,7 @@ class ElectionOfficerController extends Controller
         $election->candidates()->attach($validated['candidates']);
 
         return redirect()->route('officer.elections.show', $election)
-            ->with('status', 'Election created successfully.');
+            ->with('status', 'Élection créée avec succès.');
     }
 
     public function electionsShow(Poll $election)
@@ -306,7 +306,7 @@ class ElectionOfficerController extends Controller
         $election->candidates()->sync($validated['candidates']);
 
         return redirect()->route('officer.elections.show', $election)
-            ->with('status', 'Election updated successfully.');
+            ->with('status', 'Élection mise à jour avec succès.');
     }
 
     public function electionsActivate(Poll $election)
@@ -317,7 +317,7 @@ class ElectionOfficerController extends Controller
             'start_date' => $election->start_date ?: now(),
         ]);
 
-        return back()->with('status', 'Election activated successfully.');
+        return back()->with('status', 'Élection activée avec succès.');
     }
 
     public function electionsDeactivate(Poll $election)
@@ -327,7 +327,7 @@ class ElectionOfficerController extends Controller
             'is_active' => false,
         ]);
 
-        return back()->with('status', 'Election deactivated successfully.');
+        return back()->with('status', 'Élection désactivée avec succès.');
     }
 
     public function electionsClose(Poll $election)
@@ -337,7 +337,7 @@ class ElectionOfficerController extends Controller
             'is_active' => false,
         ]);
 
-        return back()->with('status', 'Election closed successfully.');
+        return back()->with('status', 'Élection clôturée avec succès.');
     }
 
     public function electionsResults(Poll $election)
