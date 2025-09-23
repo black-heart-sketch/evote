@@ -38,17 +38,17 @@ class Poll extends Model
 
     public function isUpcoming()
     {
-        return $this->start_date > now();
+        return $this->start_date->startOfDay() > now();
     }
 
     public function isOngoing()
     {
-        return $this->start_date <= now() && $this->end_date >= now() && $this->isActive();
+        return $this->start_date->startOfDay() <= now() && $this->end_date->endOfDay() >= now() && $this->isActive();
     }
 
     public function isEnded()
     {
-        return $this->end_date < now() || $this->status === self::STATUS_CLOSED;
+        return $this->end_date->endOfDay() < now() || $this->status === self::STATUS_CLOSED;
     }
 
     public function getWinner()
@@ -94,5 +94,15 @@ class Poll extends Model
     public function votes()
     {
         return $this->hasMany(Vote::class);
+    }
+
+    // Scopes
+    public function scopeActiveToday($query)
+    {
+        $today = now()->toDateString();
+        return $query->where('status', self::STATUS_ACTIVE)
+            ->where('is_active', true)
+            ->whereDate('start_date', '<=', $today)
+            ->whereDate('end_date', '>=', $today);
     }
 }

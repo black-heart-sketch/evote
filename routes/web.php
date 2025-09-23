@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ElectionOfficerController;
 use App\Http\Controllers\CandidateManagerController;
+use App\Http\Controllers\VoterController;
 use Illuminate\Support\Facades\Route;
 
 // Public landing pages (no controllers needed)
@@ -71,6 +72,17 @@ Route::middleware(['auth', 'candidate_manager'])->prefix('candidate-manager')->n
     // Poll Management (view associated polls)
     Route::get('/polls', [CandidateManagerController::class, 'pollsIndex'])->name('polls.index');
     Route::get('/polls/{poll}', [CandidateManagerController::class, 'pollsShow'])->name('polls.show');
+});
+
+// Voter routes
+Route::middleware(['auth', 'voter'])->prefix('voter')->name('voter.')->group(function () {
+    // Browse approved candidates
+    Route::get('/candidates', [VoterController::class, 'candidatesIndex'])->name('candidates.index');
+
+    // Active polls
+    Route::get('/polls', [VoterController::class, 'pollsIndex'])->name('polls.index');
+    Route::get('/polls/{poll}', [VoterController::class, 'pollsShow'])->name('polls.show');
+    Route::post('/polls/{poll}/vote', [VoterController::class, 'vote'])->name('polls.vote');
 });
 
 // User routes

@@ -95,15 +95,15 @@ This file tracks the full implementation of the Laravel-based voting platform, s
   - [x] View associated polls
 
 ## 8) Phase 5 — Voter Features
-- [ ] Candidate browsing (search/filter by party/position/constituency)
-- [ ] Poll participation
-  - [ ] View active polls (time-window filtered)
-  - [ ] Cast one vote per poll (server-side enforce + DB unique)
-  - [ ] Prevent multiple votes (handle race conditions)
-  - [ ] Restrict after poll ends
+- [x] Candidate browsing (search/filter by party/position/constituency)
+- [x] Poll participation
+  - [x] View active polls (time-window filtered)
+  - [x] Cast one vote per poll (server-side enforce + DB unique)
+  - [x] Prevent multiple votes (handle race conditions)
+  - [x] Restrict after poll ends
 
 ## 9) Security & Validation
-- [ ] Enforce one vote per user per poll with unique index
+- [x] Enforce one vote per user per poll with unique index
 - [ ] Validate candidate approval actions limited to ElectionOfficer
 - [ ] Blocked/suspended users cannot login or vote
 - [ ] CSRF protection verified; inputs sanitized and validated
